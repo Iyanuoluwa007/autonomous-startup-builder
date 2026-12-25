@@ -299,7 +299,7 @@ const initState = {
   selectedTab: "output",
   config: {
     agentsEnabled: Object.fromEntries(AGENT_DEFS.map(a => [a.id, true])),
-    model: "claude-sonnet-4-20250514",
+    model: "claude-sonnet-5-6",
   },
   totalTokens: 0,
   totalCost: 0,
@@ -1067,7 +1067,7 @@ function InputPhase({ st, d, onGo }) {
               ) : (
                 <select value={st.config.model} onChange={e => d({type:"SET_CONFIG",v:{model:e.target.value}})}
                   style={{ ...fieldStyle,padding:"8px 12px",fontSize:12,fontFamily:T.mono,resize:"none" }}>
-                  <option value="claude-sonnet-4-20250514">Claude Sonnet 4 (Recommended)</option>
+                  <option value="claude-sonnet-5-6">Claude Sonnet 5.6 (Recommended)</option>
                   <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (Faster/Cheaper)</option>
                 </select>
               )}
@@ -1505,8 +1505,8 @@ export default function App() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              model: st.config.model || "claude-sonnet-4-20250514",
-              max_tokens: 4000,
+              model: st.config.model || "claude-sonnet-5-6",
+              max_tokens: 16000, // includes thinking, which Sonnet 5.6 always does
               messages: [{ role: "user", content: prompt }],
             }),
           });
@@ -1531,7 +1531,7 @@ export default function App() {
             },
             body: JSON.stringify({
               model: st.config.model,
-              max_tokens: 4000,
+              max_tokens: 16000, // includes thinking, which Sonnet 5.6 always does
               messages: [{ role: "user", content: prompt }],
             }),
           });
